@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Евгений & Елизавета | Премиум свадебное приглашение</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700;800;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP & Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c0a 0%, #1a1512 100%);
+            font-family: 'Playfair Display', serif;
+            overflow-x: hidden;
+            color: #fff;
+        }
+        
+        /* ==================== ГЛОБАЛЬНЫЕ ЛЕПЕСТКИ ==================== */
+        .global-petals {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 998;
+            overflow: hidden;
+        }
+        
+        .petal {
+            position: absolute;
+            font-size: 22px;
+            opacity: 0;
+            filter: drop-shadow(0 0 5px rgba(255,215,0,0.6));
+            animation: floatPetal 14s ease-in-out infinite;
+        }
+        
+        @keyframes floatPetal {
+            0% { transform: translate(-10%, 110vh) rotate(0deg) scale(0.6); opacity: 0; }
+            10% { opacity: 0.8; }
+            80% { opacity: 0.7; }
+            100% { transform: translate(15%, -20vh) rotate(400deg) scale(1); opacity: 0; }
+        }
+        
+        .petal:nth-child(even) { animation-name: floatPetalEven; }
+        @keyframes floatPetalEven {
+            0% { transform: translate(10%, 110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            80% { opacity: 0.7; }
+            100% { transform: translate(-15%, -20vh) rotate(-400deg); opacity: 0; }
+        }
+        
+        /* ==================== СЕКЦИИ ==================== */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 100px 80px;
+            z-index: 2;
+        }
+        
+        @media (max-width: 768px) { .section { padding: 80px 30px; } }
+        
+        .section-content {
+            max-width: 1300px;
+            text-align: center;
+            position: relative;
+            z-index: 3;
+        }
+        
+        /* ==================== ГЛАВНЫЙ ЭКРАН ==================== */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1f1814 0%, #0a0806 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150%;
+            height: 150%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(255,200,100,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ЯРКАЯ НАДПИСЬ */
+        .hero-subtitle {
+            font-family: 'Raleway', sans-serif;
+            font-size: 17px;
+            letter-spacing: 12px;
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FFD700, #FFC125, #FFD700);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            font-weight: 600;
+            animation: shimmerText 3s ease infinite;
+            display: inline-block;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(255,215,0,0.3);
+        }
+        
+        @keyframes shimmerText {
+            0% { background-position: 0% 50%; letter-spacing: 12px; }
+            50% { background-position: 100% 50%; letter-spacing: 14px; }
+            100% { background-position: 0% 50%; letter-spacing: 12px; }
+        }
+        
+        /* Декоративные звезды вокруг надписи */
+        .hero-subtitle-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .star-left, .star-right {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: #FFD700;
+            animation: starTwinkle 1.5s ease-in-out infinite;
+        }
+        
+        .star-left { left: -50px; }
+        .star-right { right: -50px; }
+        
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.4; transform: translateY(-50%) scale(1); }
+            50% { opacity: 1; transform: translateY(-50%) scale(1.2); text-shadow: 0 0 15px gold; }
+        }
+        
+        @media (max-width: 768px) {
+            .star-left, .star-right { display: none; }
+            .hero-subtitle { font-size: 11px; letter-spacing: 6px; }
+        }
+        
+        /* Разделитель */
+        .luxury-divider {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 30px 0;
+            opacity: 0.8;
+        }
+        
+        .luxury-divider .line {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FFD700, #FFA500, #FFD700, transparent);
+        }
+        
+        .luxury-divider span {
+            font-size: 22px;
+            color: #FFD700;
+            animation: iconRotate 3s infinite;
+        }
+        
+        @keyframes iconRotate {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(8deg); }
+        }
+        
+        /* Заголовок */
+        .hero-title-main {
+            font-family: 'Great Vibes', cursive;
+            font-size: 100px;
+            background: linear-gradient(135deg, #FFE4B5, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 40px rgba(255,215,0,0.3);
+            margin: 20px 0;
+        }
+        
+        /* Имена */
+        .hero-names {
+            font-size: 52px;
+            letter-spacing: 6px;
+            font-weight: 500;
+            background: linear-gradient(135deg, #FFFFFF, #FFE4B5, #FFD700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 25px 0 15px;
+        }
+        
+        /* Дата */
+        .hero-date {
+            font-family: 'Raleway', sans-serif;
+            font-size: 20px;
+            letter-spacing: 6px;
+            color: #FFD700;
+            text-shadow: 0 0 15px rgba(255,215,0,0.5);
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title-main { font-size: 55px; }
+            .hero-names { font-size: 28px; letter-spacing: 4px; }
+            .hero-date { font-size: 16px; letter-spacing: 4px; margin-bottom: 25px; }
+        }
+        
+        /* Кнопка */
+        .btn-premium {
+            display: inline-block;
+            padding: 14px 48px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #1a0f0a;
+            text-decoration: none;
+            border-radius: 60px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            transition: all 0.4s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Raleway', sans-serif;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(255,215,0,0.3);
+        }
+        
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 150%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+        
+        .btn-premium:hover::before { left: 100%; }
+        .btn-premium:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(255,215,0,0.5); }
+        
+        /* ==================== GLASS КАРТЫ ==================== */
+        .glass-premium {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            border: 1px solid rgba(255,215,0,0.25);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        
+        .glass-premium:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255,215,0,0.5);
+            box-shadow: 0 35px 55px rgba(0,0,0,0.4);
+        }
+        
+        /* ==================== ИСТОРИЯ ЛЮБВИ (ИСПРАВЛЕНА) ==================== */
+        .story-card {
+            padding: 60px 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .story-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 52px;
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, #FFD700, #FFA500, #FFD700, transparent);
+        }
+        
+        .timeline-item {
+            margin: 45px 0;
+            position: relative;
+            width: 50%;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 45px;
+            text-align: right;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 45px;
+            text-align: left;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            top: 20px;
+            width: 16px;
+            height: 16px;
+            background: #FFD700;
+            border-radius: 50%;
+            box-shadow: 0 0 0 6px rgba(255,215,0,0.2);
+            transition: all 0.3s;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-dot { right: -8px; }
+        .timeline-item:nth-child(even) .timeline-dot { left: -8px; }
+        
+        .timeline-item:hover .timeline-dot {
+            transform: scale(1.3);
+            box-shadow: 0 0 0 8px rgba(255,215,0,0.4);
+        }
+        
+        .timeline-content {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            padding: 20px 28px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,215,0,0.2);
+            transition: all 0.3s;
+        }
+        
+        .timeline-content h3 {
+            color: #FFD700;
+            font-size: 24px;
+            margin-bottom: 8px;
+            font-family: 'Raleway', sans-serif;
+        }
+        
+        .timeline-content p {
+            color: #f0e6d0;
+            line-height: 1.5;
+        }
+        
+        .timeline-item:hover .timeline-content {
+            border-color: rgba(255,215,0,0.5);
+            transform: translateX(5px);
+            background: rgba(0,0,0,0.7);
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before { left: 24px; }
+            .timeline-item { width: 100%; padding-left: 55px !important; text-align: left !important; }
+            .timeline-item:nth-child(odd) { left: 0; padding-right: 0; }
+            .timeline-item:nth-child(even) { left: 0; padding-left: 55px; }
+            .timeline-dot { left: 20px !important; right: auto !important; }
+            .story-title { font-size: 40px; }
+            .story-card { padding: 40px 25px; }
+        }
+        
+        /* ==================== ДРЕСС-КОД ==================== */
+        .dresscard {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(255,215,0,0.2);
+        }
+        
+        .dresscard:hover {
+            transform: translateY(-12px);
+            border-color: rgba(255,215,0,0.5);
+        }
+        
+        .dresscard-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .dresscard:hover .dresscard-img { transform: scale(1.05); }
+        
+        /* ==================== ГАЛЕРЕЯ ==================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1 / 1;
+            transition: all 0.4s;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+        
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-item:hover { box-shadow: 0 20px 40px rgba(255,215,0,0.2); transform: translateY(-5px); }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            right: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.85), transparent);
+            padding: 20px;
+            transition: 0.4s;
+            color: #FFD700;
+            font-weight: 500;
+        }
+        
+        .gallery-item:hover .gallery-overlay { bottom: 0; }
+        
+        /* ==================== ТАЙМЕР ==================== */
+        .timer-premium {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(20px);
+            border-radius: 60px;
+            padding: 40px 50px;
+            border: 1px solid rgba(255,215,0,0.4);
+        }
+        
+        .timer-number {
+            font-size: 72px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        @media (max-width: 768px) {
+            .timer-number { font-size: 44px; }
+            .timer-premium { padding: 30px 20px; }
+        }
+        
+        /* ==================== RSVP ФОРМА (ИСПРАВЛЕНА) ==================== */
+        .rsvp-premium {
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            padding: 50px 55px;
+            border: 1px solid rgba(255,215,0,0.3);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 28px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-family: 'Raleway', sans-serif;
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: #FFD700;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,215,0,0.4);
+            color: white;
+            font-size: 16px;
+            font-family: 'Playfair Display', serif;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-bottom-color: #FFD700;
+            transform: translateY(-2px);
+        }
+        
+        select.form-control option { background: #1a1512; }
+        textarea.form-control { resize: none; }
+        
+        /* FAQ */
+        .faq-item {
+            background: rgba(0,0,0,0.45);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(255,215,0,0.2);
+            transition: all 0.3s;
+        }
+        
+        .faq-item:hover { border-color: rgba(255,215,0,0.5); }
+        
+        .faq-question {
+            padding: 20px 28px;
+            font-size: 18px;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #FFE4B5;
+        }
+        
+        .faq-question span:first-child { font-size: 18px; }
+        .faq-plus { color: #FFD700; font-size: 24px; transition: transform 0.3s; }
+        .faq-item.active .faq-plus { transform: rotate(45deg); }
+        
+        .faq-answer {
+            max-height: 0;
+            padding: 0 28px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            color: #d4c5b0;
+            line-height: 1.5;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 150px;
+            padding: 0 28px 22px 28px;
+        }
+        
+        /* ==================== МУЗЫКА ==================== */
+        .music-premium {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 2000;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(12px);
+            padding: 10px 22px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border: 1px solid #FFD700;
+            transition: 0.3s;
+        }
+        
+        .music-premium:hover { background: #FFD700; color: black; transform: scale(1.05); }
+        
+        /* ==================== МОДАЛКА ==================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.97);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .modal.active { display: flex; }
+        .modal img { max-width: 90%; max-height: 90%; border-radius: 24px; border: 2px solid #FFD700; }
+        .modal-close { position: absolute; top: 30px; right: 50px; font-size: 48px; color: #FFD700; cursor: pointer; transition: 0.2s; }
+        .modal-close:hover { transform: scale(1.2); }
+        
+        /* Анимации reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .gold-text { color: #FFD700; }
+    </style>
+</head>
+<body>
+
+<!-- ЛЕТАЮЩИЕ ЛЕПЕСТКИ -->
+<div class="global-petals" id="globalPetals"></div>
+
+<!-- АУДИО ПЛЕЕР -->
+<div class="music-premium" id="musicPlayer">
+    <span>🎵</span>
+    <span id="musicStatus">Включить музыку</span>
+</div>
+<audio id="weddingMusic" loop src="https://dl.dropbox.com/scl/fi/zpwwmife57lxmmpgrturk/.mp3?rlkey=zgxmipqmm1zsu4mh53tb2q0kp&st=7q3s3u9v&dl=0"></audio>
+
+<!-- ==================== ГЛАВНЫЙ ЭКРАН ==================== -->
+<section class="hero" id="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+        <div class="hero-subtitle-wrapper">
+            <span class="star-left">✦</span>
+            <div class="hero-subtitle reveal" data-delay="0">С ВЕЛИКИМ СЧАСТЬЕМ ПРИГЛАШАЕМ ВАС</div>
+            <span class="star-right">✦</span>
+        </div>
+        
+        <div class="luxury-divider reveal" data-delay="0.1">
+            <span class="line"></span>
+            <span>✦ ✧ ✦</span>
+            <span class="line"></span>
+        </div>
+        
+        <div class="hero-title-main reveal" data-delay="0.2">На нашу свадьбу</div>
+        
+        <div class="hero-names reveal" data-delay="0.35">Евгений & Елизавета</div>
+        
+        <div class="hero-date reveal" data-delay="0.5">21 января 2026</div>
+        
+        <div class="reveal" data-delay="0.65">
+            <div class="btn-premium" id="exploreBtn">ОТКРЫТЬ ПРИГЛАШЕНИЕ</div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ИСТОРИЯ ЛЮБВИ (ИСПРАВЛЕНА) ==================== -->
+<section class="section" id="story">
+    <div class="section-content">
+        <div class="glass-premium story-card">
+            <div class="story-title reveal">Наша love story</div>
+            <div class="luxury-divider" style="margin: 15px auto;"><span class="line"></span><span>❤</span><span class="line"></span></div>
+            
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>✨ Знакомство</h3>
+                        <p>Весна 2020. Судьба свела нас в уютном книжном кафе. Тот самый взгляд изменил всё.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>🌅 Первое свидание</h3>
+                        <p>Закат на крыше, джаз и понимание: мы нашли друг друга навсегда.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>💍 Предложение</h3>
+                        <p>Зимний вечер, мерцающие огни и заветное «Да». Кольцо — символ нашей вечности.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>🎉 Свадьба</h3>
+                        <p>21 января 2026 — день, когда две души станут одним целым. Ждём вас!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ДРЕСС-КОД ==================== -->
+<section class="section">
+    <div class="section-content">
+        <span style="font-family: 'Great Vibes', cursive; font-size: 48px; color: #FFD700;">Дресс-код</span>
+        <div class="luxury-divider"><span class="line"></span><span>👗</span><span class="line"></span></div>
+        
+        <div style="display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; margin-top: 40px;">
+            <div class="dresscard" style="width: 320px;">
+                <img src="https://i.pinimg.com/736x/0a/36/5d/0a365db874c845fe64ae232a06002a06.jpg" class="dresscard-img">
+                <div style="padding: 30px;"><h3 style="color:#FFD700;">Джентльмены</h3><p style="color:#f0e6d0;">Элегантный костюм или смокинг. Классика и стиль.</p></div>
+            </div>
+            <div class="dresscard" style="width: 320px;">
+                <img src="https://i.pinimg.com/736x/9b/3d/07/9b3d07d2c53414bb061018bb1588ce29.jpg" class="dresscard-img">
+                <div style="padding: 30px;"><h3 style="color:#FFD700;">Леди</h3><p style="color:#f0e6d0;">Вечерние платья пастельных тонов. NO white, NO black.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== МЕСТО ПРОВЕДЕНИЯ ==================== -->
+<section class="section">
+    <div class="section-content">
+        <div class="glass-premium" style="padding: 50px;">
+            <span style="font-family: 'Great Vibes', cursive; font-size: 48px; color: #FFD700;">Место проведения</span>
+            <div class="luxury-divider"><span class="line"></span><span>📍</span><span class="line"></span></div>
+            <h3 style="font-size: 58px; font-family: 'Great Vibes', cursive; color: #FFD700;">MOLODOST</h3>
+            <p style="font-size: 20px; margin: 20px 0;">г. Москва, ул. Салманова 24/3</p>
+            <p>Изысканный банкетный зал с панорамными окнами</p>
+            <a href="https://maps.google.com/?q=Москва+Салманова+24/3" target="_blank" class="btn-premium" style="margin-top: 30px; display: inline-block;">ПОСТРОИТЬ МАРШРУТ</a>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ФОТОГАЛЕРЕЯ ==================== -->
+<section class="section">
+    <div class="section-content">
+        <span style="font-family: 'Great Vibes', cursive; font-size: 48px; color: #FFD700;">Фотогалерея</span>
+        <div class="luxury-divider"><span class="line"></span><span>📸</span><span class="line"></span></div>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item reveal"><img src="https://i.pinimg.com/originals/27/39/7c/27397c3e246ca1aec1971471f12deb69.jpg?nii=t"><div class="gallery-overlay">✨ Любовь</div></div>
+            <div class="gallery-item reveal" data-delay="0.1"><img src="https://i.pinimg.com/736x/85/ed/04/85ed043bb874188bc8950967ec6cc057.jpg"><div class="gallery-overlay">💫 Счастье</div></div>
+            <div class="gallery-item reveal" data-delay="0.2"><img src="https://i.pinimg.com/736x/5c/b4/96/5cb496a83cb3a8afad62159e249ae126.jpg"><div class="gallery-overlay">🌹 Романтика</div></div>
+            <div class="gallery-item reveal" data-delay="0.3"><img src="https://i.pinimg.com/originals/e0/63/04/e06304b1215bf20991efff550e66d2d3.jpg?nii=t"><div class="gallery-overlay">💖 Нежность</div></div>
+            <div class="gallery-item reveal" data-delay="0.4"><img src="https://i.pinimg.com/736x/e0/86/6c/e0866cd0831eac746cb679b171d169ae.jpg"><div class="gallery-overlay">👔 Стиль</div></div>
+            <div class="gallery-item reveal" data-delay="0.5"><img src="https://i.pinimg.com/originals/9b/0d/9f/9b0d9fbd0ec26003cfd20ffeee42cb37.jpg?nii=t"><div class="gallery-overlay">🎆 Вдохновение</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ТАЙМЕР ==================== -->
+<section class="section">
+    <div class="section-content">
+        <div class="timer-premium reveal">
+            <span style="font-family: 'Great Vibes', cursive; font-size: 38px; color:#FFD700;">До нашей свадьбы осталось</span>
+            <div class="timer" style="display: flex; justify-content: center; gap: 40px; margin-top: 30px; flex-wrap: wrap;">
+                <div><div class="timer-number" id="days">00</div><div class="timer-label">Дней</div></div>
+                <div><div class="timer-number" id="hours">00</div><div class="timer-label">Часов</div></div>
+                <div><div class="timer-number" id="minutes">00</div><div class="timer-label">Минут</div></div>
+                <div><div class="timer-number" id="seconds">00</div><div class="timer-label">Секунд</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ПОЖЕЛАНИЯ ==================== -->
+<section class="section">
+    <div class="section-content">
+        <span style="font-family: 'Great Vibes', cursive; font-size: 48px; color: #FFD700;">Для наших гостей</span>
+        <div class="luxury-divider"><span class="line"></span><span>🎁</span><span class="line"></span></div>
+        
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="faq-item"><div class="faq-question"><span>💝 Пожелания и подарки</span><span class="faq-plus">+</span></div><div class="faq-answer">Ваши тёплые слова и улыбки — главный подарок. Пожелания в конвертах помогут осуществить мечты!</div></div>
+            <div class="faq-item"><div class="faq-question"><span>🎉 Традиции</span><span class="faq-plus">+</span></div><div class="faq-answer">Пожалуйста, без криков «Горько». Пусть каждый поцелуй будет искренним и желанным.</div></div>
+            <div class="faq-item"><div class="faq-question"><span>📱 Фото и соцсети</span><span class="faq-plus">+</span></div><div class="faq-answer">Делитесь кадрами с хештегом #EvgeniyiLiza2026. Общий альбом ждёт ваши фото!</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== RSVP ФОРМА (ИСПРАВЛЕНА) ==================== -->
+<section class="section">
+    <div class="section-content">
+        <span style="font-family: 'Great Vibes', cursive; font-size: 48px; color: #FFD700;">Подтверждение</span>
+        <div class="luxury-divider"><span class="line"></span><span>✉</span><span class="line"></span></div>
+        
+        <div class="rsvp-premium reveal">
+            <form id="rsvpForm">
+                <div class="form-group"><label>Имя и фамилия</label><input type="text" class="form-control" required></div>
+                <div class="form-group"><label>Email</label><input type="email" class="form-control" required></div>
+                <div class="form-group"><label>Будете присутствовать?</label><select class="form-control" required><option>Да, с радостью!</option><option>К сожалению, не смогу</option></select></div>
+                <div class="form-group"><label>Количество гостей</label><input type="number" class="form-control" min="1" max="4"></div>
+                <div class="form-group"><label>Пожелания</label><textarea class="form-control" rows="3"></textarea></div>
+                <button type="submit" class="btn-premium" style="width:100%;">ОТПРАВИТЬ</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div class="modal" id="imageModal"><div class="modal-close">&times;</div><img id="modalImage"></div>
+
+<script>
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // REVEAL АНИМАЦИИ
+    gsap.utils.toArray('.reveal').forEach(el => {
+        const delay = parseFloat(el.getAttribute('data-delay') || 0);
+        ScrollTrigger.create({
+            trigger: el,
+            start: 'top 85%',
+            onEnter: () => gsap.to(el, { opacity: 1, y: 0, duration: 0.9, delay: delay, ease: 'power3.out' }),
+            once: true
+        });
+    });
+    
+    // ТАЙМЕР
+    function updateTimer() {
+        const wedding = new Date(2026, 0, 21, 0, 0, 0);
+        const diff = wedding - new Date();
+        if(diff <= 0) { ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).textContent='00'); return; }
+        document.getElementById('days').textContent = String(Math.floor(diff/(1000*60*60*24))).padStart(2,'0');
+        document.getElementById('hours').textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+        document.getElementById('minutes').textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+        document.getElementById('seconds').textContent = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+    }
+    updateTimer(); setInterval(updateTimer, 1000);
+    
+    // FAQ
+    document.querySelectorAll('.faq-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            if(!isActive) item.classList.add('active');
+        });
+    });
+    
+    // ГАЛЕРЕЯ
+    const modal = document.getElementById('imageModal'), modalImg = document.getElementById('modalImage');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+        item.addEventListener('click', () => {
+            modalImg.src = item.querySelector('img').src;
+            modal.classList.add('active');
+        });
+    });
+    modal.addEventListener('click', () => modal.classList.remove('active'));
+    
+    // КНОПКА
+    document.getElementById('exploreBtn').addEventListener('click', () => document.getElementById('story').scrollIntoView({ behavior: 'smooth' }));
+    
+    // АУДИО
+    const audio = document.getElementById('weddingMusic'), player = document.getElementById('musicPlayer'), statusSpan = document.getElementById('musicStatus');
+    let playing = false;
+    player.addEventListener('click', () => {
+        if(playing) { audio.pause(); statusSpan.textContent = 'Включить музыку'; player.classList.remove('playing'); }
+        else { audio.play().catch(e=>console.log); statusSpan.textContent = 'Выключить музыку'; player.classList.add('playing'); }
+        playing = !playing;
+    });
+    document.body.addEventListener('click', () => { if(!playing && !audio.currentTime) { audio.play().then(()=>{ playing=true; statusSpan.textContent='Выключить музыку'; player.classList.add('playing'); }).catch(e=>console.log); } }, { once: true });
+    
+    // ФОРМА
+    document.getElementById('rsvpForm').addEventListener('submit', (e) => { e.preventDefault(); alert('✨ Спасибо! Ваш ответ получен. Ждём вас на нашем празднике! ✨'); e.target.reset(); });
+    
+    // ЛЕПЕСТКИ
+    const petalsArr = ['🌸', '🌹', '🌷', '🌺', '🌼', '✨', '💫'];
+    const petalContainer = document.getElementById('globalPetals');
+    for(let i=0; i<45; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.innerHTML = petalsArr[Math.floor(Math.random()*petalsArr.length)];
+        p.style.fontSize = (Math.random()*22 + 16) + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (Math.random()*12 + 10) + 's';
+        p.style.animationDelay = (Math.random()*15) + 's';
+        p.style.opacity = 0.5 + Math.random()*0.4;
+        petalContainer.appendChild(p);
+    }
+    
+    // АНИМАЦИЯ ПРИ ЗАГРУЗКЕ
+    window.addEventListener('load', () => {
+        gsap.from('.hero-title-main, .hero-subtitle, .hero-names, .hero-date, .btn-premium', {
+            opacity: 0,
+            scale: 0.92,
+            duration: 1,
+            stagger: 0.2,
+            ease: 'back.out(0.6)'
+        });
+    });
+</script>
+</body>
+</html>
